@@ -133,7 +133,7 @@ export class MapComponent implements OnInit, OnDestroy {
     const displayName = marker.hebrewName || marker.title?.replace('Court: ', '') || 'Padle Court';
 
     return `
-      <div class="flex flex-col font-sans">
+      <div class="flex flex-col font-sans text-center">
         <!-- Header -->
         <div class="p-4 border-b border-neutral-700 bg-neutral-800/50">
           <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider mb-1">Court Name</h3>
@@ -143,23 +143,28 @@ export class MapComponent implements OnInit, OnDestroy {
         <!-- Body -->
         <div class="p-4 space-y-4">
           <!-- Address & Navigation -->
-          <div>
-             <p class="text-sm text-gray-300 mb-2 min-h-[40px]">${marker.address || 'Address not available'}</p>
-             <div class="flex gap-3">
-               <a href="${wazeUrl}" target="_blank" class="flex items-center justify-center p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 transition-colors border border-neutral-700 group" title="Navigate with Waze">
-                 <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Waze_2020.svg" class="w-6 h-6" alt="Waze"/>
-               </a>
-               <a href="${googleMapsUrl}" target="_blank" class="flex items-center justify-center p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 transition-colors border border-neutral-700 group" title="Navigate with Google Maps">
-                 <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Google_Maps_icon_%282020%29.svg" class="w-6 h-6" alt="Google Maps"/>
-               </a>
-             </div>
+          <div class="flex flex-col items-center">
+            <p class="text-sm text-gray-300 mb-2 min-h-[40px]">${marker.address || 'Address not available'}</p>
+            <div class="flex gap-3 justify-center">
+              <a href="${wazeUrl}" target="_blank" class="flex items-center justify-center p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 transition-colors border border-neutral-700 group" title="Navigate with Waze">
+                <img src="/icons/waze.svg" class="w-6 h-6" alt="Waze"/>
+              </a>
+              <a href="${googleMapsUrl}" target="_blank" class="flex items-center justify-center p-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 transition-colors border border-neutral-700 group" title="Navigate with Google Maps">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Google_Maps_icon_%282020%29.svg" class="w-6 h-6" alt="Google Maps"/>
+              </a>
+            </div>
           </div>
 
+          <!-- Separator -->
+          <div class="border-t border-neutral-700 my-4"></div>
+
           <!-- Opening Hours (Mock) -->
-          <div class="flex items-start gap-2 text-sm text-gray-400">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <div>
-              <p class="text-white font-medium mb-0.5">Opening Hours</p>
+          <div class="space-y-1 flex flex-col items-center">
+            <div class="flex items-center gap-2 text-sm text-gray-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <p class="text-white font-medium">Opening Hours</p>
+            </div>
+            <div class="text-sm text-gray-400">
               <p>Sun-Thu: 08:00 - 23:00</p>
               <p>Fri-Sat: 08:00 - 18:00</p>
             </div>
@@ -168,7 +173,7 @@ export class MapComponent implements OnInit, OnDestroy {
 
         <!-- Footer / Action -->
         <div class="p-3 border-t border-neutral-700 bg-neutral-800/30">
-          <a href="https://lazuz.co.il" target="_blank" class="flex items-center justify-center w-full py-2.5 px-4 bg-primary hover:bg-primary-dark text-black font-bold rounded-lg transition-all shadow-lg hover:shadow-primary/20 text-sm">
+          <a href="https://lazuz.co.il" target="_blank" class="flex items-center justify-center w-full py-2.5 px-4 bg-primary hover:bg-primary-dark !text-neutral-900 font-bold rounded-lg transition-all shadow-lg hover:shadow-primary/20 text-sm">
             Book on Lazuz app
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>

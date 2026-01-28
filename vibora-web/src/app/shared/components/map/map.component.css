@@ -21,12 +21,5 @@
 }
 
 .court-custom-popup a.leaflet-popup-close-button {
-    color: #9ca3af;
-    /* gray-400 */
-    font-size: 24px;
-    padding: 8px;
-}
-
-.court-custom-popup a.leaflet-popup-close-button:hover {
-    color: white;
+    display: none;
 }
