@@ -1,0 +1,77 @@
+<div class="min-h-screen bg-neutral-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-white">
+            Create your Padel Identity
+        </h2>
+        <p class="mt-2 text-center text-sm text-gray-400">
+            Tell us about your game to find the perfect match.
+        </p>
+    </div>
+
+    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="bg-surface py-8 px-4 shadow rounded-lg sm:px-10 border border-neutral-800">
+            <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+                <!-- Full Name -->
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-300">
+                        Full Name
+                    </label>
+                    <div class="mt-1">
+                        <input id="fullName" formControlName="fullName" type="text"
+                            class="appearance-none block w-full px-3 py-2 border border-neutral-700 rounded-md shadow-sm placeholder-gray-500 bg-neutral-800 text-white focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-colors" />
+                    </div>
+                    @if (profileForm.get('fullName')?.touched && profileForm.get('fullName')?.errors?.['required']) {
+                    <p class="mt-2 text-sm text-red-500">Full name is required</p>
+                    }
+                </div>
+
+                <!-- Level Slider -->
+                <div>
+                    <label for="level" class="block text-sm font-medium text-gray-300">
+                        Skill Level (1.0 - 7.0)
+                    </label>
+                    <div class="mt-1 flex items-center space-x-4">
+                        <input id="level" formControlName="level" type="range" min="1.0" max="7.0" step="0.5"
+                            class="w-full h-2 bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-primary" />
+                        <span class="text-xl font-bold text-primary w-12 text-center">
+                            {{ profileForm.get('level')?.value }}
+                        </span>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">
+                        1.0 (Beginner) - 7.0 (Pro)
+                    </p>
+                </div>
+
+                <!-- Home Club -->
+                <div>
+                    <label for="homeClub" class="block text-sm font-medium text-gray-300">
+                        Home Club (Optional)
+                    </label>
+                    <div class="mt-1">
+                        <input id="homeClub" formControlName="homeClub" type="text"
+                            class="appearance-none block w-full px-3 py-2 border border-neutral-700 rounded-md shadow-sm placeholder-gray-500 bg-neutral-800 text-white focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-colors" />
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div>
+                    <label for="interests" class="block text-sm font-medium text-gray-300">
+                        Interests (comma separated)
+                    </label>
+                    <div class="mt-1">
+                        <input id="interests" formControlName="interests" type="text"
+                            placeholder="e.g. Tech, Real Estate, Crypto"
+                            class="appearance-none block w-full px-3 py-2 border border-neutral-700 rounded-md shadow-sm placeholder-gray-500 bg-neutral-800 text-white focus:outline-none focus:ring-primary focus:border-primary sm:text-sm transition-colors" />
+                    </div>
+                </div>
+
+                <div>
+                    <vibora-button type="submit" [fullWidth]="true" [loading]="isSubmitting()" size="lg">
+                        Complete Profile
+                    </vibora-button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
